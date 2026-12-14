@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#23272E">
-<title>Scheda Upper Lower – Simone</title>
-<meta name="claude:search" content="Scheda di allenamento in palestra Upper Lower su 4 giorni, pensata per il telefono. Per ogni giorno mostra gli esercizi in ordine con una figura animata dell'esecuzione, serie, ripetizioni, RIR e recupero. Si spuntano le serie fatte e parte un timer di recupero. Tema scuro con i colori dei dischi da bilanciere.">
+<title>Scheda Upper Lower Push Pull – Simone</title>
+<meta name="claude:search" content="Scheda di allenamento in palestra Upper, Lower, Push e Pull su 4 giorni, pensata per il telefono. Per ogni giorno mostra gli esercizi in ordine con una figura animata dell'esecuzione, serie, ripetizioni, RIR e recupero. Si spuntano le serie fatte e parte un timer di recupero. Tema scuro con i colori dei dischi da bilanciere.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5/wdth.css">
 <style>
 :root{
@@ -102,7 +102,7 @@ body.d-yellow .timer{color:#2A2205}
 <body>
 <div class="wrap">
   <header>
-    <h1>Upper<br>Lower</h1>
+    <h1>Upper Lower<br>Push Pull</h1>
     <p class="sub">Scheda di Simone · 4 allenamenti a settimana · obiettivo massa</p>
     <div class="plates" role="tablist" aria-label="Giorno di allenamento"></div>
   </header>
@@ -113,6 +113,7 @@ body.d-yellow .timer{color:#2A2205}
       <li>Quando fai il massimo delle ripetizioni in tutte le serie, aumenta il carico (+2,5 kg al bilanciere, manubrio successivo, +1 piastra alle macchine).</li>
       <li>RIR = ripetizioni che ti restano in canna. RIR 1 = ti fermi quando ne faresti ancora una pulita.</li>
       <li>Settimane 1–2 tecnica a RIR 3, 3–7 come da scheda, settimana 8 scarico con metà delle serie.</li>
+      <li>Leg curl e polpacci tornano anche nei giorni Push e Pull: poche serie leggere, per allenarli 2 volte senza un secondo giorno di gambe.</li>
       <li>Dolore all'anca (non fatica)? Usa l'alternativa indicata o riduci il range.</li>
     </ul>
     <button class="reset" id="reset">Azzera le serie di oggi</button>
@@ -316,7 +317,7 @@ reverse:{name:'Reverse fly alla macchina',view:'front',eq:`<rect x="78" y="104" 
 scott:{name:'Curl EZ alla panca Scott',eq:pad(84,82,110,104,7)+post(100,104,134)+`<rect x="64" y="108" width="28" height="6" rx="3" fill="${G2}"/>`,
  a:{hip:[80,106],t:-80,th:0,sh:90,ua:50,fa:60},b:{hip:[80,106],t:-80,th:0,sh:90,ua:50,fa:-80},
  load:[{k:'pad',at:'wr',r:5}],
- cues:['Ascelle ben appoggiate in cima al cuscino','Scendi fino a braccio quasi disteso, lento','Fai subito dopo il pushdown, senza pausa']},
+ cues:['Ascelle ben appoggiate in cima al cuscino','Scendi fino a braccio quasi disteso, lento','Gomiti fermi sul cuscino per tutta la serie']},
 pushdown:{name:'Pushdown al cavo con corda',eq:post(150,4,134)+pulley(146,8),
  a:{ankle:[98,136],t:-84,th:90,sh:90,ua:94,fa:-55},b:{ankle:[98,136],t:-84,th:90,sh:90,ua:94,fa:92},
  load:[{k:'cable',at:'wr',from:[146,8]}],
@@ -346,14 +347,14 @@ legraise:{name:'Leg raise a terra',
 
 /* ---------- program ---------- */
 const DAYS=[
- {id:'ua',abbr:'LUN',name:'Upper A',cls:'p-red',col:'--red',focus:'Petto, dorso, braccia',min:'60–65',
-  list:[['panca',3,'6–8','1–2',150],['rematore',3,'8–10','1–2',120],['inclinata',3,'8–10','1–2',120],['lat',3,'10–12','1',90],['alzate',3,'12–15','0–1',90],['curlinc',3,'10–12','0–1',90],['overhead',3,'10–12','0–1',90]]},
- {id:'la',abbr:'MAR',name:'Lower A',cls:'p-blue',col:'--blue',focus:'Quadricipiti',min:'60–65',
-  list:[['squat',3,'6–8','2',180],['affondi',3,'8–10 per gamba','1–2',120],['legpress',3,'10–12','1–2',120],['legext',3,'12–15','0–1',90],['legcurl',3,'10–12','0–1',90],['calf',3,'10–15','0–1',90],['crunch','2–3','12–15','1',75]]},
- {id:'ub',abbr:'GIO',name:'Upper B',cls:'p-yellow',col:'--yellow',focus:'Spalle, dorso, braccia',min:'60–65',
-  list:[['lento',3,'8–10','1–2',120],['trazioni',3,'6–10','1–2',150],['pancamb',3,'8–12','1–2',120],['pulley',3,'10–12','1',90],['alzatecavo',3,'12–15','0–1',90],['reverse',2,'12–15','0–1',90],['scott',3,'10–12','0–1',0,'Superserie'],['pushdown',3,'10–12','0–1',90,'Superserie']]},
- {id:'lb',abbr:'VEN',name:'Lower B',cls:'p-green',col:'--green',focus:'Femorali e glutei',min:'55–60',
-  list:[['rdl',3,'6–8','2',180],['hack',3,'8–10','1–2',120],['hipthrust',3,'8–12','1–2',120],['legcurl',3,'10–12','0–1',90],['calfpress',3,'12–15','0–1',90],['legraise','2–3','10–15','1',75]]}
+ {id:'up',abbr:'LUN',name:'Upper',cls:'p-red',col:'--red',focus:'Petto, dorso, spalle, braccia',min:'60–65',
+  list:[['panca',3,'6–8','1–2',150],['rematore',3,'8–10','1–2',120],['lento',3,'8–10','1–2',120],['lat',3,'10–12','1',90],['alzate',3,'12–15','0–1',90],['curlinc',3,'10–12','0–1',90],['overhead',3,'10–12','0–1',90]]},
+ {id:'lo',abbr:'MAR',name:'Lower',cls:'p-blue',col:'--blue',focus:'Quadricipiti, glutei, femorali, polpacci',min:'60–65',
+  list:[['squat',3,'6–8','2',180],['legpress',3,'10–12','1–2',120],['hipthrust',3,'8–12','1–2',120],['legcurl',3,'10–12','0–1',90],['legext',3,'12–15','0–1',90],['calf',3,'10–15','0–1',90]]},
+ {id:'pu',abbr:'GIO',name:'Push',cls:'p-yellow',col:'--yellow',focus:'Petto, spalle, tricipiti',min:'50–55',
+  list:[['inclinata',3,'8–10','1–2',120],['pancamb',3,'8–12','1–2',120],['alzatecavo',3,'12–15','0–1',90],['pushdown',3,'10–12','0–1',90],['calfpress',3,'12–15','0–1',90],['crunch','2–3','12–15','1',75]]},
+ {id:'pl',abbr:'VEN',name:'Pull',cls:'p-green',col:'--green',focus:'Dorso, deltoidi posteriori, bicipiti',min:'50–55',
+  list:[['trazioni',3,'6–10','1–2',150],['pulley',3,'10–12','1',90],['reverse',3,'12–15','0–1',90],['scott',3,'10–12','0–1',90],['legcurl',3,'10–12','0–1',90],['legraise','2–3','10–15','1',75]]}
 ];
 const WARM_UP=['5 minuti di cyclette o camminata inclinata','90/90 per l\'anca: 2 × 6 rotazioni per lato','Allungamento flessori dell\'anca in affondo: 2 × 30 s per lato','Ponte glutei: 2 × 12 con pausa in alto','2–3 serie di avvicinamento sul primo esercizio (50%, 70%, 85% del carico)'];
 const WARM_UP_UP=['5 minuti di vogatore o cyclette','Rotazioni delle spalle con elastico: 2 × 15','Face pull leggeri: 1 × 15','2–3 serie di avvicinamento sul primo esercizio (50%, 70%, 85% del carico)'];
@@ -374,7 +375,7 @@ function renderDay(i){
   const totalSets=d.list.reduce((a,x)=>a+(typeof x[1]==='number'?x[1]:3),0);
   m.insertAdjacentHTML('beforeend',`<div class="dayhead"><h2>${d.name}</h2><p>${d.focus}</p>
     <div class="meta"><div><small>Esercizi</small><strong>${d.list.length}</strong></div><div><small>Serie</small><strong>${totalSets}</strong></div><div><small>Durata</small><strong>${d.min} min</strong></div></div></div>
-    <details class="warm"><summary>Riscaldamento (8–10 min)</summary><ol>${(d.id[0]==='l'?WARM_UP:WARM_UP_UP).map(x=>`<li>${x}</li>`).join('')}</ol></details>`);
+    <details class="warm"><summary>Riscaldamento (8–10 min)</summary><ol>${(d.id==='lo'?WARM_UP:WARM_UP_UP).map(x=>`<li>${x}</li>`).join('')}</ol></details>`);
   d.list.forEach((row,n)=>{
     const [key,sets,reps,rir,rest,tag]=row, ex=X[key], ns=typeof sets==='number'?sets:3;
     const id=d.id+'-'+key;
