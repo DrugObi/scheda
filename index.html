@@ -112,9 +112,11 @@ body.d-yellow .timer{color:#2A2205}
     <ul>
       <li>Quando fai il massimo delle ripetizioni in tutte le serie, aumenta il carico (+2,5 kg al bilanciere, manubrio successivo, +1 piastra alle macchine).</li>
       <li>RIR = ripetizioni che ti restano in canna. RIR 1 = ti fermi quando ne faresti ancora una pulita.</li>
-      <li>Settimane 1–2 tecnica a RIR 3, 3–7 come da scheda, settimana 8 scarico con metà delle serie.</li>
+      <li>Settimane 1–2 tutto a RIR 3 per la tecnica, poi come da scheda.</li>
+      <li>Niente scarico fisso: fallo (metà delle serie, RIR 3–4) solo se peggiori per 2 sedute di fila, hai dolori articolari o dormi male da giorni.</li>
+      <li>Superserie: fai una serie del primo esercizio, subito una del secondo, poi recuperi.</li>
       <li>Leg curl e polpacci tornano anche nei giorni Push e Pull: poche serie leggere, per allenarli 2 volte senza un secondo giorno di gambe.</li>
-      <li>Dolore all'anca (non fatica)? Usa l'alternativa indicata o riduci il range.</li>
+      <li>Anca, da 0 a 10: fino a 2 vai avanti; 3–4 riduci la profondità o usa l'alternativa; 5 o più, o dolore acuto, ti fermi. Dolore che non passa in 2–3 settimane, blocchi o formicolii: fisioterapista.</li>
     </ul>
     <button class="reset" id="reset">Azzera le serie di oggi</button>
   </section>
@@ -329,7 +331,8 @@ rdl:{name:'Stacco rumeno bilanciere',
 hack:{name:'Hack squat',eq:pad(80,40,104,118,7)+`<rect x="102" y="134" width="34" height="5" fill="${G2}"/>`,
  a:{ankle:[115,136],t:-105,th:75,sh:75,ua:65,fa:-115},b:{ankle:[115,136],t:-105,th:15,sh:120,ua:65,fa:-115},
  load:[{k:'pad',at:'sh',off:[2,-3],r:6}],
- cues:['Schiena e bacino sempre attaccati allo schienale','Piedi a metà pedana, larghezza spalle','Scendi in un range comodo per l\'anca']},
+ cues:['Schiena e bacino sempre attaccati allo schienale','Piedi a metà pedana, larghezza spalle','Scendi fin dove l\'anca non dà fastidio: la profondità la decide lei'],
+ alt:'In alternativa: <b>squat con bilanciere</b>, solo se l\'anca non dà fastidio'},
 hipthrust:{name:'Hip thrust bilanciere',eq:bench(26,62,116),
  a:{hip:[88,130],t:-149,th:-50,sh:80,ft:0,ua:30,fa:-60},b:{hip:[94,112],t:178,th:-15,sh:100,ft:0,ua:30,fa:-60},
  load:[{k:'plate',at:'hip',off:[0,-8],r:13}],
@@ -339,6 +342,10 @@ calfpress:{name:'Calf alla leg press, gambe tese',eq:pad(72,114,36,84,7)+`<rect 
  a:{hip:[70,108],t:-140,th:-35,sh:-35,ft:-145,ua:80,fa:20},b:{hip:[70,108],t:-140,th:-35,sh:-35,ft:-85,ua:80,fa:20},
  load:[{k:'sled',at:'toe',ang:55}],
  cues:['Gambe tese, solo l\'avampiede sul bordo basso della pedana','Lascia scendere le punte verso di te per allungare il polpaccio','Spingi in punta il più possibile']},
+crunchmac:{name:'Crunch alla macchina',eq:pad(66,104,62,60,7)+bench(64,104,104),
+ a:{hip:[84,100],t:-92,th:0,sh:95,ua:60,fa:-130},b:{hip:[84,100],t:-45,th:0,sh:95,ua:100,fa:-60},
+ load:[{k:'pad',at:'sh',off:[6,0],r:5}],
+ cues:['Regola il sedile: le maniglie all\'altezza del petto','Arrotola la schiena portando il petto verso il bacino','Risali lento, senza slancio']},
 legraise:{name:'Leg raise a terra',
  a:{hip:[100,132],t:180,th:0,sh:0,ft:-90,ua:10,fa:0},b:{hip:[100,132],t:180,th:-88,sh:-88,ft:0,ua:10,fa:0},
  cues:['Zona lombare schiacciata a terra','Sali con le gambe unite e quasi tese','Scendi lento senza toccare terra con i talloni'],
@@ -347,17 +354,17 @@ legraise:{name:'Leg raise a terra',
 
 /* ---------- program ---------- */
 const DAYS=[
- {id:'up',abbr:'LUN',name:'Upper',cls:'p-red',col:'--red',focus:'Petto, dorso, spalle, braccia',min:'60–65',
-  list:[['panca',3,'6–8','1–2',150],['rematore',3,'8–10','1–2',120],['lento',3,'8–10','1–2',120],['lat',3,'10–12','1',90],['alzate',3,'12–15','0–1',90],['curlinc',3,'10–12','0–1',90],['overhead',3,'10–12','0–1',90]]},
- {id:'lo',abbr:'MAR',name:'Lower',cls:'p-blue',col:'--blue',focus:'Quadricipiti, glutei, femorali, polpacci',min:'60–65',
-  list:[['squat',3,'6–8','2',180],['legpress',3,'10–12','1–2',120],['hipthrust',3,'8–12','1–2',120],['legcurl',3,'10–12','0–1',90],['legext',3,'12–15','0–1',90],['calf',3,'10–15','0–1',90]]},
- {id:'pu',abbr:'GIO',name:'Push',cls:'p-yellow',col:'--yellow',focus:'Petto, spalle, tricipiti',min:'50–55',
-  list:[['inclinata',3,'8–10','1–2',120],['pancamb',3,'8–12','1–2',120],['alzatecavo',3,'12–15','0–1',90],['pushdown',3,'10–12','0–1',90],['calfpress',3,'12–15','0–1',90],['crunch','2–3','12–15','1',75]]},
- {id:'pl',abbr:'VEN',name:'Pull',cls:'p-green',col:'--green',focus:'Dorso, deltoidi posteriori, bicipiti',min:'50–55',
-  list:[['trazioni',3,'6–10','1–2',150],['pulley',3,'10–12','1',90],['reverse',3,'12–15','0–1',90],['scott',3,'10–12','0–1',90],['legcurl',3,'10–12','0–1',90],['legraise','2–3','10–15','1',75]]}
+ {id:'up',abbr:'LUN',name:'Upper',cls:'p-red',col:'--red',focus:'Petto, dorso, spalle, braccia',min:'~70',
+  list:[['panca',3,'6–8','2',150],['rematore',3,'8–10','1–2',120],['lento',3,'8–10','1–2',120],['lat',3,'10–12','1',90],['alzate',3,'12–20','0–1',90],['curlinc',3,'10–12','0–1',0,'Superserie: subito dopo fai il 7'],['overhead',3,'10–15','0–1',90,'Superserie con il 6']]},
+ {id:'lo',abbr:'MAR',name:'Lower',cls:'p-blue',col:'--blue',focus:'Quadricipiti, glutei, femorali, polpacci',min:'65–70',
+  list:[['hack',3,'6–10','2',150],['legpress',3,'10–12','1–2',120],['hipthrust',3,'8–12','1–2',120],['legcurl',3,'10–12','0–1',0,'Superserie: subito dopo fai il 5'],['legext',3,'12–15','0–1',90,'Superserie con il 4'],['calf',3,'10–15','0–1',90]]},
+ {id:'pu',abbr:'GIO',name:'Push',cls:'p-yellow',col:'--yellow',focus:'Petto, spalle, tricipiti',min:'~60',
+  list:[['inclinata',3,'8–10','1–2',120],['pancamb',3,'8–12','1–2',120],['alzatecavo',3,'12–20','0–1',90],['pushdown',3,'10–15','0–1',90],['calfpress',3,'12–15','0–1',90],['crunch',3,'10–15','1',75]]},
+ {id:'pl',abbr:'VEN',name:'Pull',cls:'p-green',col:'--green',focus:'Dorso, deltoidi, bicipiti',min:'60–65',
+  list:[['trazioni',3,'6–10','1–2',150],['pulley',3,'10–12','1',90],['reverse',3,'12–20','0–1',90],['alzate',2,'12–20','0–1',90],['scott',3,'10–12','0–1',90],['legcurl',3,'10–12','0–1',90],['crunchmac',2,'10–15','1',75]]}
 ];
-const WARM_UP=['5 minuti di cyclette o camminata inclinata','90/90 per l\'anca: 2 × 6 rotazioni per lato','Allungamento flessori dell\'anca in affondo: 2 × 30 s per lato','Ponte glutei: 2 × 12 con pausa in alto','2–3 serie di avvicinamento sul primo esercizio (50%, 70%, 85% del carico)'];
-const WARM_UP_UP=['5 minuti di vogatore o cyclette','Rotazioni delle spalle con elastico: 2 × 15','Face pull leggeri: 1 × 15','2–3 serie di avvicinamento sul primo esercizio (50%, 70%, 85% del carico)'];
+const WARM_UP=['5 minuti di cyclette','Gli esercizi di mobilità per l\'anca che stai già facendo','2–3 serie di avvicinamento sul primo esercizio (50%, 70%, 85% del carico)'];
+const WARM_UP_UP=['5 minuti di vogatore o cyclette','Rotazioni delle spalle con elastico: 2 × 15','2–3 serie di avvicinamento sul primo esercizio (50%, 70%, 85% del carico)'];
 
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const _d=new Date(); const today=_d.getFullYear()+'-'+(_d.getMonth()+1)+'-'+_d.getDate();
@@ -380,7 +387,7 @@ function renderDay(i){
     const [key,sets,reps,rir,rest,tag]=row, ex=X[key], ns=typeof sets==='number'?sets:3;
     const id=d.id+'-'+key;
     const sec=document.createElement('section'); sec.className='ex';
-    sec.innerHTML=`<div class="ex-top"><span class="num">${n+1}</span><div><h3>${ex.name}</h3>${tag?`<span class="tag">${tag} con l'esercizio ${tag&&key==='scott'?n+2:n}</span>`:''}</div></div>
+    sec.innerHTML=`<div class="ex-top"><span class="num">${n+1}</span><div><h3>${ex.name}</h3>${tag?`<span class="tag">${tag}</span>`:''}</div></div>
       <div class="fig"></div>
       <div class="dose"><div><small>Serie × ripetizioni</small><strong>${sets} × ${reps}</strong></div><div><small>RIR</small><strong>${rir}</strong></div><div><small>Recupero</small><strong>${restLabel(rest)}</strong></div></div>
       <ul class="cues">${ex.cues.map(c=>`<li>${c}</li>`).join('')}</ul>${ex.alt?`<p class="alt">${ex.alt}</p>`:''}
